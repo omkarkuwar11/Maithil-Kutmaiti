@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="मैथिल समाजक वैवाहिक मंच - मैथिल कुटमैती">
+<title>मैथिल कुटमैती | Maithil Kutmaiti</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--mr:#8f1d2c;--mr2:#5c0f1c;--gd:#f5b800;--sa:#e8590c;--gr:#157347;--in:#1f2a6e;--cr:#fff3d6;--ink:#2a1812;--ln:#e8cf9f;--sh:0 6px 18px rgba(80,30,20,.18)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.7 "Noto Sans Devanagari",system-ui,sans-serif}
+h1,h2,h3{font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",Georgia,serif;font-weight:400;line-height:1.25;margin:0}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:4px solid var(--gd);box-shadow:var(--sh)}
+.bar{display:flex;align-items:center;gap:8px;padding:7px 0}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto;flex:0 0 auto}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gd)}
+.brand b{font:400 21px "Tiro Devanagari Hindi",Georgia,serif;color:var(--mr);white-space:nowrap}
+#lang,.mb{flex:0 0 auto;font:700 12px "Noto Sans Devanagari",sans-serif;color:var(--mr);background:#fff;border:2px solid var(--mr);border-radius:8px;padding:4px 6px;cursor:pointer}
+#lang{width:62px;padding:4px 2px}
+@media(max-width:360px){.brand img{width:34px;height:34px}.brand b{font-size:18px}.bar{gap:5px}}
+nav{display:none;flex-direction:column;border-top:1px solid var(--ln);padding:6px 0 10px}
+nav.open{display:flex}
+nav a{padding:8px 4px;text-decoration:none;font-weight:700;font-size:16px}
+nav a.lg{background:var(--mr);color:#fff;text-align:center;border-radius:999px;margin-top:6px}
+@media(min-width:960px){nav{display:flex;flex-direction:row;align-items:center;gap:16px;border:0;padding:0 0 8px;justify-content:center;flex-wrap:wrap}nav a{font-size:15px;padding:2px 0}nav a.lg{padding:5px 18px;margin:0}.mb{display:none}}
+.btn{display:inline-block;background:var(--gr);color:#fff;text-decoration:none;font:700 16px "Noto Sans Devanagari",sans-serif;padding:11px 22px;border:0;border-radius:999px;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.btn.gd{background:var(--gd);color:#2a1700}
+.btn.ln{background:transparent;color:#fff;border:2px solid #fff}
+.btn.mr{background:var(--mr)}
+.btn.sm{padding:7px 14px;font-size:14px}
+.btn.bl{display:block;width:100%}
+:focus-visible{outline:3px solid var(--sa);outline-offset:2px}
+.hero{background:linear-gradient(135deg,#7d1222,#d9480f);color:#fff;text-align:center;padding:40px 18px 56px;overflow:hidden}
+.hero .lg{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--gd);box-shadow:var(--sh);background:#fff}
+.hero h1{font-size:clamp(40px,11vw,68px);margin-top:10px}
+.hero h3{font-size:25px;color:var(--gd);margin:6px 0}
+.hero p{max-width:32em;margin:10px auto 0;font-weight:600}
+.hero .art{display:block;width:min(380px,92%);margin:26px auto -52px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.hero.ph{background:linear-gradient(rgba(60,8,18,.55),rgba(60,8,18,.7)),url(wedding-couple.png) center 30%/cover no-repeat;padding:56px 18px 72px}
+.hero.ph .art{display:none}
+
+.tag{display:inline-block;margin-top:14px;font:400 20px "Tiro Devanagari Hindi",Georgia,serif;border-top:2px solid var(--gd);border-bottom:2px solid var(--gd);padding:4px 18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.zig{height:12px;background:linear-gradient(45deg,var(--gd) 25%,transparent 25%) 0 0/16px 16px,linear-gradient(-45deg,var(--gd) 25%,transparent 25%) 0 0/16px 16px repeat-x #d9480f}
+section{padding:46px 0}
+h2{font-size:30px;color:var(--mr);text-align:center}
+.sub{color:#5a3d31;font-weight:600;text-align:center;margin:6px 0 24px}
+.box{background:#fff;border:2px solid var(--gd);border-radius:12px;padding:20px;box-shadow:var(--sh)}
+label{display:block;font-size:15px;font-weight:700;color:#4a2a1e;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:600 16px "Noto Sans Devanagari",sans-serif;color:var(--ink);background:#fffdf6;border:2px solid var(--ln);border-radius:8px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}
+.rd{margin-bottom:6px}
+.rd label{display:inline-block;margin:0 20px 8px 0;color:var(--ink);font-size:16px}
+.rd input{display:inline;width:auto;margin:0 6px 0 0}
+.hint{display:block;font-size:13px;color:var(--mr);font-weight:600}
+.err{color:var(--mr);font-weight:700;font-size:15px;min-height:1.3em;margin:6px 0 0}
+.note{font-size:14px;color:#5a3d31;font-weight:600}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:#fff;border:2px solid var(--ln);border-top:5px solid var(--mr);border-radius:10px;padding:10px;font-size:14px;display:flex;flex-direction:column;gap:2px;box-shadow:0 2px 6px rgba(80,30,20,.1)}
+.pc h3{font-size:17px;color:var(--mr)}
+.bd{align-self:flex-start;background:var(--cr);color:var(--mr);font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--gd)}
+.pr{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed var(--ln);padding:2px 0;font-weight:600}
+.pr span:first-child{color:#7a5a4a}
+.lk{text-align:center;color:#5a3d31;font-size:13px;font-weight:700;margin-top:4px}
+.more{text-align:center;margin-top:16px}
+#grooms{background:#e8f0ff}#brides{background:#ffe9f1}
+#grooms .pc{border-top-color:var(--in)}#brides .pc{border-top-color:#c2185b}
+#search,#biodata{background:var(--cr)}
+#membership{background:linear-gradient(160deg,var(--mr2),var(--mr))}
+#membership h2{color:var(--gd)}#membership .sub,#membership .note{color:#ffe9c7}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.pl{background:#fff;border-radius:14px;padding:22px 16px;text-align:center;position:relative;box-shadow:var(--sh);display:flex;flex-direction:column;gap:4px;transition:transform .2s}
+.pl:hover{transform:translateY(-5px)}
+.pl.hot{border:4px solid var(--gd);background:#fffbe8}
+.pl h3{font-size:22px}
+.pl .price{font:400 40px "Tiro Devanagari Hindi",Georgia,serif;color:var(--mr)}
+.pl .un{font-weight:700;color:var(--gr)}
+.pl .tg{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gd);color:#2a1700;font-size:13px;font-weight:700;padding:2px 14px;border-radius:999px;white-space:nowrap}
+#groups{background:#e4f6ec}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.gc{background:#fff;border-radius:12px;padding:16px;border:2px solid #bfe3cf;border-top:6px solid var(--gr);display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(0,60,30,.12)}
+.gc.pm{border-top-color:var(--gd);background:#fffbe8;border-color:var(--gd)}
+.gc h3{font-size:20px}
+.gc p{margin:0;flex:1;font-weight:600;color:#3d2c24}
+.gc .bd{background:var(--gd);color:#2a1700}
+#services{background:#fff}
+.sv{background:linear-gradient(150deg,var(--mr2),#8f1d2c);border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;box-shadow:var(--sh)}
+
+.sv div{background:rgba(0,0,0,.28);border:1px solid rgba(245,184,0,.5);border-radius:12px;padding:14px;color:#fff}
+.sv .i{font-size:30px}
+.sv b{display:block;font-size:18px;color:var(--gd)}
+.sv span{font-weight:700}
+.bio{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:820px){.bio{grid-template-columns:1fr 1fr}}
+h3.sec{font-size:19px;color:var(--mr);margin:6px 0 12px;border-left:5px solid var(--gd);padding-left:10px}
+.sheet{background:#fff;color:#222;border:2px solid #8f1d2c;border-radius:10px;overflow:hidden;font-family:"Noto Sans Devanagari",sans-serif}
+.sheet .sh{background:#8f1d2c;color:#fff;text-align:center;padding:12px}
+.sheet .sh b{display:block;font:400 24px "Tiro Devanagari Hindi",Georgia,serif;color:#f5b800}
+.sheet .sb{padding:14px;min-height:200px}
+.sheet img{display:block;width:110px;height:140px;object-fit:cover;margin:0 auto 10px;border:2px solid #f5b800}
+.sheet img[hidden]{display:none}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px}
+.sheet td{padding:5px 6px;border-bottom:1px solid #eee;vertical-align:top;font-weight:600}
+.sheet td:first-child{color:#8f1d2c;width:38%}
+.sheet .ft{background:#fff3d6;text-align:center;font-size:12px;padding:6px;color:#8f1d2c;font-weight:700}
+#about{background:var(--in)}
+#about h2{color:var(--gd)}#about .sub{color:#e6e9ff}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ab div{border-radius:12px;padding:18px;color:#fff;font-weight:600;box-shadow:var(--sh)}
+.ab h3{color:var(--gd);font-size:21px;margin-bottom:6px}
+#contact{background:linear-gradient(160deg,#fff3d6,#ffe0a8)}
+.soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}
+.soc a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:24px;text-decoration:none;color:#fff;box-shadow:var(--sh);transition:transform .15s}
+.soc a:hover{transform:scale(1.12)}
+footer{background:var(--mr2);color:#ffe9c7;padding:34px 0 20px;font-weight:600}
+footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+footer h3{color:var(--gd);font-size:19px;margin-bottom:6px}
+footer a{display:block;text-decoration:none;padding:2px 0}
+footer .soc{justify-content:flex-start;margin:0}footer .soc a{width:40px;height:40px;font-size:20px}
+footer .c{text-align:center;font-size:14px;margin-top:22px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body *{visibility:hidden}.sheet,.sheet *{visibility:visible}.sheet{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="bar">
+<a class="brand" href="#home"><img src="logo.jpg" alt="Logo" onerror="this.style.display='none'"><b data-i="brand"></b></a>
+<select id="lang" aria-label="Language"><option value="hi">हिंदी</option><option value="mai">मैथिली</option><option value="en">English</option></select>
+<button class="mb" id="mb" type="button" aria-expanded="false">☰</button>
+</div>
+<nav id="nav"><a href="#home" data-i="n_home"></a><a href="#search" data-i="n_search"></a><a href="#biodata" data-i="n_bio"></a><a href="#membership">Membership</a><a href="#groups">WhatsApp Groups</a><a href="#services" data-i="n_srv"></a><a href="#about" data-i="n_abt"></a><a href="#contact" data-i="n_con"></a><a class="lg" href="#membership">Login / Register</a></nav>
+</div></header>
+
+<div class="hero" id="home">
+<img class="lg" src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
+<h1 data-i="brand"></h1>
+<h3 data-i="h_sub"></h3>
+<p data-i="h_p"></p>
+<div class="tag" data-i="tag"></div>
+<div class="btns"><a class="btn gd" href="#search" data-rel="g" data-i="find_g"></a><a class="btn ln" href="#search" data-rel="b" data-i="find_b"></a></div>
+
+<svg class="art" viewBox="0 0 400 230" aria-hidden="true"><circle cx="200" cy="118" r="92" fill="#f5b800" opacity=".22"/>
+<circle cx="200" cy="118" r="72" fill="none" stroke="#f5b800" stroke-width="2" stroke-dasharray="3 5"/>
+<path d="M62 230V95Q62 18 200 18Q338 18 338 95V230" fill="none" stroke="#f5b800" stroke-width="5"/>
+<path d="M76 230V98Q76 34 200 34Q324 34 324 98V230" fill="none" stroke="#fff3d6" stroke-width="1.5" opacity=".7"/>
+<path d="M62 95Q62 18 200 18Q338 18 338 95" fill="none" stroke="#e8590c" stroke-width="6" stroke-dasharray="1 10" stroke-linecap="round"/>
+<g><path d="M118 230L124 114Q150 100 176 114L182 230Z" fill="#fff3d6" stroke="#f5b800" stroke-width="2"/>
+<path d="M130 118L176 206" stroke="#b3122e" stroke-width="9" stroke-linecap="round"/>
+<circle cx="150" cy="84" r="17" fill="#e3b08a"/>
+<path d="M126 76Q126 44 150 42Q174 44 174 76Q150 62 126 76Z" fill="#f5b800" stroke="#b3122e" stroke-width="2"/>
+<path d="M150 42Q146 28 157 21" stroke="#b3122e" fill="none" stroke-width="3" stroke-linecap="round"/><circle cx="158" cy="20" r="3.5" fill="#f5b800"/>
+<circle cx="144" cy="85" r="1.8" fill="#3a2318"/><circle cx="156" cy="85" r="1.8" fill="#3a2318"/><path d="M145 92Q150 96 155 92" stroke="#3a2318" fill="none" stroke-width="1.5"/>
+<path d="M133 76v20M139 76v26M145 76v20M151 76v28M157 76v20M163 76v26M169 76v20" stroke="#f5b800" stroke-width="1.8"/></g>
+<g><path d="M226 114Q250 102 274 114L322 230H178Z" fill="#d81b3c" stroke="#f5b800" stroke-width="2"/>
+<path d="M196 204Q250 218 304 204" stroke="#f5b800" stroke-width="4" fill="none"/>
+<path d="M229 114Q250 104 271 114L269 142Q250 150 231 142Z" fill="#f5b800"/>
+<path d="M221 90Q221 38 250 38Q279 38 279 90L288 152Q250 138 212 152Z" fill="#d81b3c" stroke="#f5b800" stroke-width="2"/>
+<circle cx="250" cy="84" r="15" fill="#e3b08a"/>
+<path d="M250 50v14" stroke="#f5b800" stroke-width="2"/><circle cx="250" cy="67" r="3.5" fill="#f5b800"/>
+<circle cx="250" cy="76" r="2" fill="#c0102a"/>
+<circle cx="245" cy="85" r="1.6" fill="#3a2318"/><circle cx="255" cy="85" r="1.6" fill="#3a2318"/><path d="M246 92Q250 95 254 92" stroke="#3a2318" fill="none" stroke-width="1.5"/>
+<path d="M237 110Q250 128 263 110" stroke="#f5b800" stroke-width="3" fill="none"/></g>
+<path d="M150 110Q200 160 250 110" fill="none" stroke="#ff8a1f" stroke-width="8" stroke-dasharray="1 10" stroke-linecap="round"/>
+<path d="M150 110Q200 160 250 110" fill="none" stroke="#f5b800" stroke-width="2"/>
+<rect y="222" width="400" height="8" fill="#5c0f1c" opacity=".7"/></svg>
+
+</div>
+<div class="zig" aria-hidden="true"></div>
+
+<section id="search"><div class="wrap">
+<h2 data-i="h_sub"></h2><p class="sub" data-i="s_sub"></p>
+<div class="box">
+<div class="rd"><span class="note" data-i="s_rel"></span><br><label><input type="radio" name="rel" value="g" checked><span data-i="groom"></span></label><label><input type="radio" name="rel" value="b"><span data-i="bride"></span></label></div>
+<div class="f">
+<label><span data-i="amin"></span><input id="s-min" type="number" min="18" max="70" value="21"></label>
+<label><span data-i="amax"></span><input id="s-max" type="number" min="18" max="70" value="35"></label>
+<label><span data-i="caste"></span><select id="s-cas"></select></label>
+<label><span data-i="own"></span><select id="s-own"></select><span class="hint" data-i="own_h"></span></label>
+<label><span data-i="job"></span><span data-i="optl"></span><select id="s-job"></select></label>
+<label><span data-i="mar"></span><span data-i="optl"></span><select id="s-mar"></select></label>
+<label><span data-i="yname"></span><span data-i="optl"></span><input id="s-name" autocomplete="name"></label>
+</div>
+<button class="btn" type="button" id="s-go" data-i="s_go"></button>
+</div>
+<div id="res" style="margin-top:22px" hidden></div>
+</div></section>
+
+<section id="grooms"><div class="wrap"><h2 data-i="g_t"></h2><p class="sub" data-i="g_s"></p><div class="pg" id="pg-g"></div><div class="more"><button class="btn mr" type="button" id="m-g"></button></div></div></section>
+<section id="brides"><div class="wrap"><h2 data-i="b_t"></h2><p class="sub" data-i="b_s"></p><div class="pg" id="pg-b"></div><div class="more"><button class="btn mr" type="button" id="m-b"></button></div></div></section>
+
+<section id="membership"><div class="wrap"><h2>Premium Membership Plans</h2><p class="sub" data-i="m_s"></p><div class="plans" id="plans"></div>
+<p class="note" style="text-align:center;margin-top:18px" data-i="m_note"></p></div></section>
+
+<section id="groups"><div class="wrap"><h2 data-i="gr_t"></h2><p class="sub" data-i="gr_s"></p><div class="gg" id="gg"></div></div></section>
+
+<section id="services"><div class="wrap"><h2 data-i="n_srv"></h2><p class="sub" data-i="sv_s"></p><div class="sv" id="sv"></div></div></section>
+
+<section id="biodata"><div class="wrap">
+<h2 data-i="bio_t"></h2><p class="sub" data-i="bio_s"></p>
+<div class="bio">
+<div class="box">
+<h3 class="sec" data-i="pers"></h3>
+<div class="rd"><label><input type="radio" name="b-rel" value="g" checked><span data-i="groom"></span></label><label><input type="radio" name="b-rel" value="b"><span data-i="bride"></span></label></div>
+<label><span data-i="fname"></span><input id="b-name"></label>
+<div class="f">
+<label><span data-i="dob"></span><input id="b-dob" type="date"></label>
+<label><span data-i="ht"></span><input id="b-ht" data-ip="ht_p"></label>
+<label><span data-i="gotra"></span><select id="b-got"></select></label>
+<label><span data-i="caste"></span><select id="b-cas"></select></label>
+<label><span data-i="edu"></span><select id="b-edu"></select></label>
+<label><span data-i="job"></span><select id="b-job"></select></label>
+</div>
+<h3 class="sec" data-i="fam"></h3>
+<div class="f"><label><span data-i="father"></span><input id="b-fat"></label><label><span data-i="dist"></span><input id="b-dis"></label></div>
+<label><span data-i="addr"></span><input id="b-add"></label>
+<label><span data-i="mobn"></span><input id="b-mob" inputmode="tel"></label>
+<label><span data-i="photo"></span><input id="b-pho" type="file" accept="image/*"></label>
+<button class="btn bl" type="button" id="b-pdf" data-i="mkpdf"></button>
+<button class="btn gd bl" type="button" id="b-send" style="margin-top:10px" hidden data-i="toadm"></button>
+<p class="err" id="b-msg"></p>
+</div>
+<div>
+<div class="sheet"><div class="sh"><b data-i="brand"></b><span id="sh-t"></span></div><div class="sb"><img id="s-img" alt="" hidden><table id="s-tab"></table></div><div class="ft">मैथिल कुटमैती · Maithil Kutmaiti</div></div>
+<p class="note" style="margin-top:10px" data-i="bio_note"></p>
+</div>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap"><h2 data-i="n_abt"></h2><p class="sub" data-i="brand"></p>
+<div class="ab"><div style="background:#8f1d2c"><h3 data-i="brand"></h3><span data-i="ab1"></span></div><div style="background:#0f5c3a"><h3 data-i="ab2t"></h3><span data-i="ab2"></span></div><div style="background:#9a3412"><h3 data-i="tag"></h3><span data-i="ab3"></span></div></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2 data-i="n_con"></h2><p class="sub" data-i="c_s"></p>
+<div class="soc" id="soc"></div>
+<div class="box" style="max-width:560px;margin:0 auto">
+<label><span data-i="c_name"></span><input id="c-name"></label>
+<label><span data-i="mobn"></span><input id="c-mob" inputmode="tel"></label>
+<label><span data-i="c_msg"></span><textarea id="c-msg" rows="3"></textarea></label>
+<button class="btn" type="button" id="c-send" data-i="c_send"></button>
+<p class="err" id="c-err"></p>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<div class="g">
+
+<div><h3 data-i="brand"></h3><span data-i="tag"></span><br><span data-i="f_tag"></span></div>
+<div><h3>Quick Links</h3><a href="#home" data-i="n_home"></a><a href="#search" data-i="n_search"></a><a href="#biodata" data-i="n_bio"></a><a href="#membership">Membership</a></div>
+<div><h3 data-i="follow"></h3><div class="soc" id="soc2"></div></div>
+</div>
+<div class="c" data-i="rights"></div>
+</div></footer>
+
+<script>
+/* ================= यहाँ बदलाव करें ================= */
+var N='919318416100'; /* WhatsApp एडमिन नंबर */
+/* सोशल लिंक: जिसका URL डालेंगे उसका आइकन दिखेगा */
+var SOCIAL=[['WhatsApp','💬','#25d366','https://wa.me/'+N],['Facebook','f','#1877f2',''],['Instagram','📷','#c13584',''],['YouTube','▶','#ff0000','']];
+/* ग्रुप के असली invite link (खाली हो तो WhatsApp request संदेश जाएगा) */
+var GLINK=['','','','',''],CHLINK='';
+/* प्रोफाइल: {age:26,gotra:'शाण्डिल्य',caste:'मैथिल ब्राह्मण',dist:'दरभंगा',job:'इंजीनियर',marital:'अविवाहित'} */
+var PROFILES={g:[{},{}],b:[{},{}]};
+var PLANS=[['p_1m',99,10],['p_3m',249,30],['p_6m',449,60],['p_1y',799,120]];
+var OPT={
+gotra:[['शाण्डिल्य','Shandilya'],['वत्स','Vatsa'],['काश्यप','Kashyap'],['सवर्ण','Savarna'],['पराशर','Parashar'],['भारद्वाज','Bharadwaj'],['कात्यायन','Katyayan'],['कौशिक','Kaushik'],['गौतम','Gautam'],['मौद्गल्य','Maudgalya'],['कृष्णात्रेय','Krishnatreya'],['गर्ग','Garga'],['अत्रि','Atri'],['आलम्बुकाक्ष','Alambukaksha'],['उपमन्यु','Upamanyu'],['विष्णुवृद्ध','Vishnuvriddha'],['वशिष्ठ','Vashishtha'],['विश्वामित्र','Vishwamitra'],['जमदग्नि','Jamadagni'],['अगस्त्य','Agastya'],['अन्य','Other']],
+caste:[['मैथिल ब्राह्मण','Maithil Brahmin'],['भूमिहार','Bhumihar'],['कायस्थ','Kayastha'],['राजपूत','Rajput'],['यादव','Yadav'],['अन्य','Other']],
+edu:[['हाई स्कूल (10वीं)','High School (10th)'],['इंटरमीडिएट (12वीं)','Intermediate (12th)'],['डिप्लोमा / ITI','Diploma / ITI'],['स्नातक (Graduate)','Graduate'],['स्नातकोत्तर (Post Graduate)','Post Graduate'],['इंजीनियरिंग (B.Tech / B.E.)','Engineering (B.Tech / B.E.)'],['MBBS / मेडिकल','MBBS / Medical'],['MBA','MBA'],['CA / CS','CA / CS'],['PhD','PhD'],['अन्य','Other']],
+job:[['सरकारी नौकरी','Government Job'],['प्राइवेट नौकरी','Private Job'],['इंजीनियर','Engineer'],['डॉक्टर','Doctor'],['शिक्षक','Teacher'],['व्यवसाय','Business'],['किसान / खेती','Farmer / Agriculture'],['सेना / पुलिस','Army / Police'],['वकील','Lawyer'],['छात्र','Student'],['अन्य','Other']],
+mar:[['अविवाहित','Unmarried'],['तलाकशुदा','Divorced'],['विधवा / विधुर','Widow / Widower']]};
+/* भाषा-पाठ: [हिंदी, मैथिली(खाली=हिंदी जैसा), English] */
+var D={
+brand:['मैथिल कुटमैती',0,'Maithil Kutmaiti'],n_home:['होम',0,'Home'],n_search:['खोजें','खोजू','Search'],n_bio:['बायोडाटा भेजें','बायोडाटा पठाउ','Send Biodata'],n_srv:['हमारी सेवाएँ','हमर सेवा','Our Services'],n_abt:['हमारे बारे में','हमरा बारे मे','About Us'],n_con:['संपर्क करें','संपर्क करू','Contact Us'],
+h_sub:['अपना जीवनसाथी खोजें','अपन जीवनसाथी खोजू','Find Your Life Partner'],
+h_p:['मैथिल समाज के योग्य वर-वधू और परिवारों को जोड़ने वाला एक विशेष वैवाहिक मंच।','मैथिल समाजक योग्य वर-वधू आ परिवार सभकेँ जोड़बाक एकटा विशेष वैवाहिक मंच।','A special matrimonial platform connecting eligible grooms, brides and families of the Maithil community.'],
+tag:['प्रयास हमारा, कुटमैती आपकी','प्रयास हमर, कुटमैती अहाँक','Our effort, your Kutmaiti'],
+f_tag:['मैथिल समाज का वैवाहिक मंच।','मैथिल समाजक वैवाहिक मंच।','Matrimonial platform of the Maithil community.'],
+find_g:['वर खोजें','वर खोजू','Find Groom'],find_b:['वधू खोजें','वधू खोजू','Find Bride'],
+s_sub:['अपनी पसंद के अनुसार प्रोफाइल खोजें','अपन पसंद अनुसार प्रोफाइल खोजू','Search profiles as per your preference'],
+s_rel:['रिश्ता चुनें','रिश्ता चुनू','Choose relation'],groom:['वर',0,'Groom'],bride:['वधू',0,'Bride'],
+amin:['न्यूनतम उम्र','न्यूनतम उमर','Minimum age'],amax:['अधिकतम उम्र','अधिकतम उमर','Maximum age'],
+
+caste:['जाति / समुदाय',0,'Caste / Community'],gotra:['गोत्र',0,'Gotra'],own:['आपका गोत्र','अहाँक गोत्र','Your Gotra'],
+own_h:['इस गोत्र के प्रोफाइल नहीं दिखेंगे (एक गोत्र में विवाह नहीं होता)','ई गोत्रक प्रोफाइल नहि देखाओल जायत (एक गोत्र मे विवाह नहि होइत छैक)','Profiles of this gotra will be hidden (marriage within the same gotra is not allowed)'],
+job:['पेशा',0,'Profession'],mar:['वैवाहिक स्थिति',0,'Marital status'],yname:['आपका नाम','अहाँक नाम','Your name'],optl:[' (वैकल्पिक)',0,' (optional)'],
+all:['सभी','सभ','All'],choose:['चुनें','चुनू','Select'],s_go:['प्रोफाइल खोजें','प्रोफाइल खोजू','Search Profiles'],
+res:['खोज परिणाम',0,'Search Results'],
+nores:['अभी कोई मिलता प्रोफाइल नहीं है। अपनी पसंद WhatsApp पर भेजें, हम प्रोफाइल भेजेंगे।','एखन कोनो मिलैत प्रोफाइल नहि अछि। अपन पसंद WhatsApp पर पठाउ, हम प्रोफाइल पठायब।','No matching profile yet. Send your preference on WhatsApp and we will share profiles.'],
+send_wa:['WhatsApp पर भेजें','WhatsApp पर पठाउ','Send on WhatsApp'],hello:['नमस्ते',0,'Hello'],
+g_t:['नवीनतम वर परिचय',0,'Latest Groom Profiles'],g_s:['योग्य वरों का परिचय','योग्य वर सभक परिचय','Profiles of eligible grooms'],
+b_t:['नवीनतम वधू परिचय',0,'Latest Bride Profiles'],b_s:['योग्य वधुओं का परिचय','योग्य वधू सभक परिचय','Profiles of eligible brides'],
+bdp:['सिर्फ़ Premium सदस्य खोल सकते हैं','केवल Premium सदस्य खोलि सकैत छथि','Premium members can open'],
+g_h:['वर परिचय',0,'Groom Profile'],b_h:['वधू परिचय',0,'Bride Profile'],
+age:['उम्र','उमर','Age'],dist:['जिला',0,'District'],mob:['मोबाइल',0,'Mobile'],lock:['🔒 लॉक्ड प्रोफाइल',0,'🔒 Locked Profile'],view:['प्रोफाइल देखें','प्रोफाइल देखू','View Profile'],
+more_g:['और वर प्रोफाइल देखें','आओर वर प्रोफाइल देखू','View More Groom Profiles'],more_b:['और वधू प्रोफाइल देखें','आओर वधू प्रोफाइल देखू','View More Bride Profiles'],
+m_s:['अपनी ज़रूरत के अनुसार सदस्यता चुनें','अपन जरूरत अनुसार सदस्यता चुनू','Choose the plan that suits you'],
+m_note:['पहले से Unlock की गई प्रोफाइल दोबारा देखने पर Unlock चार्ज नहीं लगेगा।','पहिनहि Unlock कएल प्रोफाइल फेर देखला पर Unlock चार्ज नहि लागत।','No unlock charge for viewing an already unlocked profile again.'],
+p_1m:['1 महीना',0,'1 Month'],p_3m:['3 महीने','3 महीना','3 Months'],p_6m:['6 महीने','6 महीना','6 Months'],p_1y:['1 साल',0,'1 Year'],
+unl:[' प्रोफाइल Unlock',0,' Profile Unlocks'],best:['सबसे किफ़ायती','सभसँ किफायती','Best Value'],plan_b:['प्लान चुनें','प्लान चुनू','Choose Plan'],
+gr_t:['हमारे WhatsApp ग्रुप','हमर WhatsApp Groups','Our WhatsApp Groups'],gr_s:['मैथिल परिवारों से जुड़ें','मैथिल परिवार सभसँ जुड़ू','Connect with Maithil families'],
+kut:['कुटमैती',0,'Kutmaiti'],mk:['मैथिल कुटमैती',0,'Maithil Kutmaiti'],req:['इस ग्रुप के लिए रिक्वेस्ट करें','एहि ग्रुपक लेल रिक्वेस्ट करू','Request for this Group'],
+gd1:['वैवाहिक परिचय और जानकारी के लिए।','वैवाहिक परिचय आ जानकारी लेल।','For matrimonial profiles and information.'],
+gd2:['मैथिल परिवारों का संपर्क मंच।','मैथिल परिवार सभक संपर्क मंच।','Contact platform for Maithil families.'],
+gd3:['वर-वधू परिचय साझा करने के लिए।','वर-वधू परिचय साझा करबाक लेल।','To share groom-bride profiles.'],
+gd4:['मैथिल समाज का एक साझा मंच।','मैथिल समाजक एकटा साझा मंच।','A shared platform of the Maithil community.'],
+gd5:['वैवाहिक जानकारी और परिचय।','वैवाहिक जानकारी आ परिचय।','Matrimonial information and profiles.'],
+ch_n:['Official WhatsApp Channel','आधिकारिक WhatsApp Channel','Official WhatsApp Channel'],ch_d:['मैथिल कुटमैती का आधिकारिक चैनल।','मैथिल कुटमैतीक आधिकारिक चैनल।','The official channel of Maithil Kutmaiti.'],
+ch_f:['FREE – निःशुल्क',0,'FREE'],ch_b:['Follow Channel',0,'Follow Channel'],
+sv_s:['मैथिल समाज के लिए विशेष सुविधाएँ','मैथिल समाजक लेल विशेष सुविधा','Special facilities for the Maithil community'],
+sv3:['बायोडाटा सेवा',0,'Biodata Service'],sv3d:['अपना बायोडाटा बनाएँ।','अपन बायोडाटा बनाउ।','Create your biodata.'],
+
+sv4:['Premium सुविधा',0,'Premium Facility'],sv4d:['सदस्यता द्वारा प्रोफाइल Unlock।','सदस्यता द्वारा प्रोफाइल Unlock।','Unlock profiles with membership.'],
+sv1d:['योग्य वरों का परिचय।','योग्य वर सभक परिचय।','Profiles of eligible grooms.'],sv2d:['योग्य वधुओं का परिचय।','योग्य वधू सभक परिचय।','Profiles of eligible brides.'],
+sv5d:['मैथिल परिवारों से जुड़ें।','मैथिल परिवार सभसँ जुड़ू।','Connect with Maithil families.'],
+bio_t:['अपना बायोडाटा बनाएँ','अपन बायोडाटा बनाउ','Create Your Biodata'],bio_s:['जानकारी भरें और अपना बायोडाटा PDF बनाएँ','जानकारी भरू आ अपन बायोडाटा PDF बनाउ','Fill in the details and make your biodata PDF'],
+pers:['व्यक्तिगत जानकारी',0,'Personal Details'],fam:['पारिवारिक एवं संपर्क जानकारी','पारिवारिक आ संपर्क जानकारी','Family & Contact Details'],
+rel:['रिश्ता',0,'Relation'],fname:['पूरा नाम',0,'Full Name'],dob:['जन्म तिथि',0,'Date of Birth'],ht:['कद',0,'Height'],ht_p:['जैसे 5 फीट 8 इंच','जेना 5 फीट 8 इंच','e.g. 5 ft 8 in'],
+edu:['शिक्षा',0,'Education'],father:['पिता का नाम','पिताक नाम',"Father's Name"],addr:['पता',0,'Address'],mobn:['मोबाइल नंबर',0,'Mobile Number'],photo:['फोटो अपलोड करें (JPG / PNG)','फोटो अपलोड करू (JPG / PNG)','Upload Photo (JPG / PNG)'],
+mkpdf:['PDF बनाएँ','PDF बनाउ','Make PDF'],toadm:['एडमिन को भेजें','एडमिन केँ पठाउ','Send to Admin'],bio_h:['बायोडाटा',0,'Biodata'],
+need_n:['कृपया पहले अपना पूरा नाम लिखें।','कृपया पहिने अपन पूरा नाम लिखू।','Please enter your full name first.'],
+wait:['PDF बन रहा है…','PDF बनि रहल अछि…','Making PDF…'],
+pdf_ok:['PDF तैयार है और डाउनलोड हो गया। अब "एडमिन को भेजें" दबाएँ।','PDF तैयार अछि आ डाउनलोड भऽ गेल। आब "एडमिन केँ पठाउ" दबाउ।','PDF is ready and downloaded. Now tap "Send to Admin".'],
+pdf_err:['PDF नहीं बन सका, फिर कोशिश करें।','PDF नहि बनि सकल, फेर कोशिश करू।','Could not make the PDF, please try again.'],
+attach:['WhatsApp खुल गया है। डाउनलोड हुआ PDF वहाँ Attach करके भेजें।','WhatsApp खुलि गेल अछि। डाउनलोड भेल PDF ओतय Attach कऽ कऽ पठाउ।','WhatsApp is open. Attach the downloaded PDF there and send.'],
+bio_note:['PDF बनाने के बाद "एडमिन को भेजें" दबाएँ, फिर WhatsApp में एडमिन का चैट चुनें।','PDF बनौला बाद "एडमिन केँ पठाउ" दबाउ, फेर WhatsApp मे एडमिनक चैट चुनू।','After making the PDF tap "Send to Admin", then choose the admin chat in WhatsApp.'],
+ab1:['मैथिल कुटमैती मैथिल समाज के लिए एक विशेष वैवाहिक मंच है, जहाँ योग्य वर-वधू और परिवार एक-दूसरे से जुड़कर अपना जीवनसाथी खोज सकते हैं।','मैथिल कुटमैती मैथिल समाजक लेल एकटा विशेष वैवाहिक मंच अछि, जतय योग्य वर-वधू आ परिवार सभ एक-दोसर सँ जुड़ि अपन जीवनसाथी खोजि सकैत छथि।','Maithil Kutmaiti is a special matrimonial platform for the Maithil community where eligible grooms, brides and families connect to find a life partner.'],
+ab2t:['हमारा उद्देश्य','हमर उद्देश्य','Our Objective'],
+ab2:['मैथिल समाज के परिवारों को वैवाहिक परिचय उपलब्ध कराना और विवाह संबंधी जानकारी एक मंच पर जोड़ना।','मैथिल समाजक परिवार सभकेँ वैवाहिक परिचय उपलब्ध करेनाइ आ विवाह संबंधी जानकारी एकटा मंच पर जोड़नाइ।','To provide matrimonial profiles to Maithil families and bring marriage-related information onto one platform.'],
+ab3:['आपका विश्वास ही हमारी पूँजी है।','अहाँक विश्वास हमर पूँजी अछि।','Your trust is our strength.'],
+c_s:['हमसे संपर्क करें','हमरा सँ संपर्क करू','Get in touch with us'],c_name:['नाम',0,'Name'],c_msg:['संदेश',0,'Message'],c_send:['संदेश भेजें','संदेश पठाउ','Send Message'],
+c_err:['कृपया नाम और संदेश लिखें।','कृपया नाम आ संदेश लिखू।','Please enter your name and message.'],
+follow:['हमें फ़ॉलो करें','हमरा फ़ॉलो करू','Follow Us'],rights:['© 2026 मैथिल कुटमैती। सर्वाधिकार सुरक्षित।',0,'© 2026 Maithil Kutmaiti. All rights reserved.']};
+/* =================================================== */
+var LG={hi:0,mai:1,en:2},L='hi';
+try{L=localStorage.getItem('kl')||'hi'}catch(e){}
+if(!(L in LG))L='hi';
+function $(i){return document.getElementById(i)}
+
+function t(k){var a=D[k];return a[LG[L]]||a[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function wl(x){return 'https://wa.me/'+N+'?text='+encodeURIComponent(x)}
+function wa(x){window.open(wl(x),'_blank','noopener')}
+function radio(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:'g'}
+function nm(k,v){var l=OPT[k];for(var i=0;i<l.length;i++)if(l[i][0]===v)return L==='en'?l[i][1]:l[i][0];return v||''}
+function fill(id,k,fv,fk){var e=$(id),c=e.value;e.innerHTML='<option value="'+fv+'">'+t(fk)+'</option>'+OPT[k].map(function(x){return '<option value="'+x[0]+'">'+(L==='en'?x[1]:x[0])+'</option>'}).join('');e.value=c}
+
+function grp(i){return (i==1i==5?'Premium ':'')+''+t(i==1i==5?'kut':'mk')+' Group '+i}
+function svc(){return [['🤵',t('g_h'),t('sv1d')],['👰',t('b_h'),t('sv2d')],['📄',t('sv3'),t('sv3d')],['⭐',t('sv4'),t('sv4d')],['👪','WhatsApp Groups',t('sv5d')],['📢','WhatsApp Channel',t('ch_f')]]}
+
+function card(p,g){
+  var rows=[[t('age'),p.age],[t('gotra'),nm('gotra',p.gotra)],[t('dist'),p.dist],[t('job'),nm('job',p.job)]].map(function(r){return '<div class="pr"><span>'+r[0]+':</span><span>'+esc(r[1]||'—')+'</span></div>'}).join('');
+  return '<div class="pc"><span class="bd">'+t('bdp')+'</span><h3>'+t(g=='g'?'g_h':'b_h')+'</h3>'+rows+'<div class="pr"><span>'+t('mob')+':</span><span>XXXXXXXXXX</span></div><div class="lk">'+t('lock')+'</div><a class="btn sm bl" target="_blank" rel="noopener" href="'+wl(t('hello')+', '+t(g=='g'?'g_h':'b_h')+' unlock')+'" style="margin-top:6px">'+t('view')+'</a></div>'}
+var sh={g:2,b:2};
+function prof(g){$('pg-'+g).innerHTML=PROFILES[g].slice(0,sh[g]).map(function(p){return card(p,g)}).join('');$('m-'+g).textContent=t('more_'+g)}
+['g','b'].forEach(function(g){$('m-'+g).onclick=function(){
+  if(PROFILES[g].length>sh[g]){sh[g]+=2;prof(g)}else wa(t('hello')+', '+t('more_'+g))}});
+
+function render(){
+  document.documentElement.lang=L;$('lang').value=L;
+  document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.dataset.i)});
+  document.querySelectorAll('[data-ip]').forEach(function(e){e.placeholder=t(e.dataset.ip)});
+  fill('s-cas','caste','सभी','all');fill('s-own','gotra','','choose');fill('s-job','job','सभी','all');fill('s-mar','mar','सभी','all');
+  fill('b-got','gotra','','choose');fill('b-cas','caste','','choose');fill('b-edu','edu','','choose');fill('b-job','job','','choose');
+  prof('g');prof('b');
+  $('plans').innerHTML=PLANS.map(function(p,i){var hot=i==3;return '<div class="pl'+(hot?' hot':'')+'">'+(hot?'<span class="tg">'+t('best')+'</span>':'')+'<h3>'+t(p[0])+'</h3><div class="price">₹'+p[1]+'</div><div class="un">'+p[2]+t('unl')+'</div><div style="height:8px"></div><a class="btn mr sm bl" target="_blank" rel="noopener" href="'+wl('Membership plan '+p[0]+' ('+p[1]+' Rs) lena hai')+'">'+t('plan_b')+'</a></div>'}).join('');
+  var gh='';for(var i=1;i<=5;i++){var pm=(i==1i==5);gh+='<div class="gc'+(pm?' pm':'')+'">'+(pm?'<span class="bd">Premium</span>':'')+'<h3>'+grp(i)+'</h3><p>'+t('gd'+i)+'</p><a class="btn sm" target="_blank" rel="noopener" href="'+(GLINK[i-1]wl(grp(i)+' - request'))+'">'+t('req')+'</a></div>'}
+  gh+='<div class="gc pm"><span class="bd">'+t('ch_f')+'</span><h3>'+t('ch_n')+'</h3><p>'+t('ch_d')+'</p><a class="btn sm" target="_blank" rel="noopener" href="'+(CHLINK||wl('Official Channel follow link chahiye'))+'">'+t('ch_b')+'</a></div>';
+  $('gg').innerHTML=gh;
+  $('sv').innerHTML=svc().map(function(s){return '<div><div class="i">'+s[0]+'</div><b>'+esc(s[1])+'</b><span>'+esc(s[2])+'</span></div>'}).join('');
+  var so=SOCIAL.filter(function(s){return s[3]}).map(function(s){return '<a target="_blank" rel="noopener" aria-label="'+s[0]+'" title="'+s[0]+'" style="background:'+s[2]+'" href="'+s[3]+'">'+s[1]+'</a>'}).join('');
+
+$('soc').innerHTML=so;$('soc2').innerHTML=so;
+  draw();if(!$('res').hidden)search(true);
+}
+$('lang').onchange=function(){L=this.value;try{localStorage.setItem('kl',L)}catch(e){}render()};
+$('mb').onclick=function(){var o=$('nav').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+document.querySelectorAll('nav a').forEach(function(a){a.onclick=function(){$('nav').classList.remove('open')}});
+document.querySelectorAll('[data-rel]').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('input[name="rel"]').forEach(function(r){r.checked=(r.value===a.dataset.rel)})})});
+
+function search(keep){
+  var g=radio('rel'),own=$('s-own').value,lo=+$('s-min').value0,hi=+$('s-max').value200,cas=$('s-cas').value,job=$('s-job').value,mar=$('s-mar').value;
+  var m=PROFILES[g].filter(function(p){
+    if(!p.age&&!p.gotra)return false;
+    if(own&&p.gotra===own)return false;
+    if(p.age&&(p.age<lo||p.age>hi))return false;
+    if(cas!=='सभी'&&p.caste!==cas)return false;
+    if(job!=='सभी'&&p.job!==job)return false;
+    if(mar!=='सभी'&&p.marital!==mar)return false;
+    return true});
+  var msg=t('hello')+'\n'+t(g=='g'?'groom':'bride')+' | '+t('age')+': '+lo+'-'+hi+'\n'+t('caste')+': '+nm('caste',cas)+(own?'\n'+t('own')+': '+nm('gotra',own):'')+'\n'+t('job')+': '+(job=='सभी'?t('all'):nm('job',job))+'\n'+t('mar')+': '+(mar=='सभी'?t('all'):nm('mar',mar))+($('s-name').value.trim()?'\n'+t('c_name')+': '+$('s-name').value.trim():'');
+  var h='<h2 style="font-size:24px;margin-bottom:12px">'+t('res')+'</h2>';
+  h+=m.length?'<div class="pg">'+m.map(function(p){return card(p,g)}).join('')+'</div>':'<div class="box" style="text-align:center"><p style="margin-top:0">'+t('nores')+'</p><a class="btn" target="_blank" rel="noopener" href="'+wl(msg)+'">'+t('send_wa')+'</a></div>';
+  $('res').innerHTML=h;$('res').hidden=false;
+  if(keep!==true)$('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('s-go').onclick=function(){search()};
+
+$('c-send').onclick=function(){
+  var n=$('c-name').value.trim(),m=$('c-msg').value.trim();
+  if(!n||!m){$('c-err').textContent=t('c_err');return}
+  $('c-err').textContent='';
+  wa(t('hello')+'\n'+t('c_name')+': '+n+'\n'+t('mob')+': '+$('c-mob').value.trim()+'\n'+t('c_msg')+': '+m);
+};
+
+var F=[['fname','b-name'],['dob','b-dob'],['ht','b-ht'],['gotra','b-got','gotra'],['caste','b-cas','caste'],['edu','b-edu','edu'],['job','b-job','job'],['father','b-fat'],['dist','b-dis'],['addr','b-add'],['mobn','b-mob']];
+function rows(){return F.map(function(f){var v=$(f[1]).value.trim();return [t(f[0]),f[2]?nm(f[2],v):v]}).filter(function(r){return r[1]})}
+function draw(){
+  var tb=$('s-tab');tb.textContent='';
+  [[t('rel'),t(radio('b-rel')=='g'?'groom':'bride')]].concat(rows()).forEach(function(r){var tr=tb.insertRow();tr.insertCell().textContent=r[0];tr.insertCell().textContent=r[1]});
+  $('sh-t').textContent=t('bio_h');
+}
+document.querySelectorAll('#biodata input,#biodata select').forEach(function(e){e.addEventListener('input',draw);e.addEventListener('change',draw)});
+$('b-pho').addEventListener('change',function(){
+  var f=this.files[0],i=$('s-img');
+  if(!f){i.hidden=true;return}
+  var r=new FileReader();r.onload=function(){i.src=r.result;i.hidden=false};r.readAsDataURL(f);
+});
+function bmsg(k){$('b-msg').textContent=t(k)}
+function btext(){return ['मैथिल कुटमैती - '+t('bio_h')].concat(rows().map(function(r){return r[0]+': '+r[1]})).join('\n')}
+var pdfFile=null;
+$('b-pdf').onclick=function(){
+  var nme=$('b-name').value.trim();
+  if(!nme){bmsg('need_n');return}
+  if(typeof html2canvas==='undefined'||!window.jspdf){window.print();return}
+  bmsg('wait');
+  var c=document.querySelector('.sheet').cloneNode(true);
+  c.style.cssText='position:fixed;left:-9999px;top:0;width:720px;max-width:none';
+
+document.body.appendChild(c);
+  html2canvas(c,{scale:2,backgroundColor:'#ffffff'}).then(function(cv){
+    var P=new window.jspdf.jsPDF('p','mm','a4'),w=190,h=cv.height*w/cv.width;
+    if(h>277){w=w*277/h;h=277}
+    P.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',(210-w)/2,10,w,h);
+    var fn='Biodata-'+nme.replace(/\s+/g,'-')+'.pdf';
+    pdfFile=new File([P.output('blob')],fn,{type:'application/pdf'});
+    P.save(fn);$('b-send').hidden=false;bmsg('pdf_ok');
+  }).catch(function(){bmsg('pdf_err')}).then(function(){c.remove()});
+};
+$('b-send').onclick=function(){
+  if(pdfFile&&navigator.canShare&&navigator.canShare({files:[pdfFile]})){navigator.share({files:[pdfFile],text:btext()}).catch(function(){})}
+  else{wa(btext());bmsg('attach')}
+};
+render();
+var hi=new Image();hi.onload=function(){document.querySelector(".hero").classList.add("ph")};hi.src="wedding-couple.png";
+</script>
+</body>
+</html>
